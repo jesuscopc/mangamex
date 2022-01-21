@@ -1,0 +1,9 @@
+.card__manga {
+  cursor: pointer;
+}
+.button_manga_card {
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0;
+}
