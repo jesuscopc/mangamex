@@ -1,0 +1,11 @@
+.text {
+  text-align: justify;
+}
+
+.chapter {
+  text-decoration: none;
+}
+
+.imagePointer {
+  cursor: pointer;
+}
