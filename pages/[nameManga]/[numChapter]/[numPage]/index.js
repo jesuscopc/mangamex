@@ -52,6 +52,7 @@ const NumPage = () => {
       </Row>
     );
   };
+
   return (
     <Container className="p-3">
       <Row className="mb-2">
@@ -64,9 +65,11 @@ const NumPage = () => {
             <option value="0" disabled>
               Capítulos
             </option>
-            <option value="001">One</option>
-            <option value="002">Two</option>
-            <option value="003">Three</option>
+            {detailManga.chapters.map(chapter => (
+              <option key={chapter} value={chapter}>
+                {chapter}
+              </option>
+            ))}
           </select>
         </Col>
         <Col lg={6} xs={6}>
@@ -78,7 +81,6 @@ const NumPage = () => {
           </select>
         </Col>
       </Row>
-      {nextPrevLinks()}
       <Link href={`/${nameManga}/${numChapter}/${Number(numPage) + 1}`} passHref>
         <Image
           alt="reader"
@@ -89,6 +91,10 @@ const NumPage = () => {
           layout="responsive"
           width={300}
           height={500}
+          placeholder="blur"
+          blurDataURL={`https://www.leomangas.net/uploads/manga/${nameManga}/chapters/${numChapter}/${calculateNumPage(
+            numPage
+          )}.jpg`}
           className={styles.imagePointer}
         />
       </Link>
