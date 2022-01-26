@@ -76,12 +76,14 @@ const NumPage = () => {
           <select className="form-select" aria-label="Default select example">
             <option value="0">Páginas</option>
             {Array.from(Array(detailManga.pages), (e, i) => (
-              <option value="0">{i + 1}</option>
+              <option key={i} value="0">
+                {i + 1}
+              </option>
             ))}
           </select>
         </Col>
       </Row>
-      <Link href={`/${nameManga}/${numChapter}/${Number(numPage) + 1}`} passHref>
+      <Link passHref href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`}>
         <Image
           alt="reader"
           src={`https://www.leomangas.net/uploads/manga/${nameManga}/chapters/${numChapter}/${calculateNumPage(

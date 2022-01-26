@@ -1,8 +1,7 @@
-import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Col, Container, Row, ListGroup } from 'react-bootstrap';
-import { getMangaByPath } from '../../lib/api';
+import { getMangaByPath } from '../../../lib/api';
 import styles from './index.module.css';
 
 const Detail = ({ detailManga }) => {
@@ -40,11 +39,7 @@ const Detail = ({ detailManga }) => {
           <ListGroup>
             {detailManga.chapters &&
               detailManga.chapters.reverse().map(({ num, name }) => (
-                <Link
-                  key={`chapter${num}`}
-                  href={`${detailManga.path}/000${encodeURIComponent(num)}/1`}
-                  passHref
-                >
+                <Link key={`chapter${num}`} href={`${detailManga.path}/000${num}/1`} passHref>
                   <ListGroup.Item
                     action
                     className={styles.chapter}
