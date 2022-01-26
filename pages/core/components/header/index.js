@@ -1,5 +1,6 @@
 import { Button, Container, Form, Nav } from 'react-bootstrap';
 import Image from 'next/image';
+import Link from 'next/link';
 import * as styles from './index.module.css';
 
 const Header = () => {
@@ -9,9 +10,11 @@ const Header = () => {
         <div className="d-flex flex-wrap align-items-center justify-content-center">
           <Nav>
             <Nav.Item>
-              <Nav.Link href="/dashboard">
-                <Image alt="logo" src="/mangamex-logos_white.png" width={100} height={100} />
-              </Nav.Link>
+              <Link href={'/'} passHref>
+                <Nav.Link>
+                  <Image alt="logo" src="/mangamex-logos_white.png" width={100} height={100} />
+                </Nav.Link>
+              </Link>
             </Nav.Item>
           </Nav>
           <Form className="d-flex m-2 col-lg-10">
