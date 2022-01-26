@@ -1,9 +1,22 @@
 import { Button, Container, Form, Nav } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useState } from 'react';
 import * as styles from './index.module.css';
 
 const Header = () => {
+  const router = useRouter();
+  const [inputValue, setINputValue] = useState('');
+
+  const handleChange = e => {
+    setINputValue(e.target.value);
+  };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    router.push(`/search/${inputValue}`);
+  };
   return (
     <header className="bg-dark text-white">
       <Container>
@@ -17,15 +30,16 @@ const Header = () => {
               </Link>
             </Nav.Item>
           </Nav>
-          <Form className="d-flex m-2 col-lg-10">
+          <Form className="d-flex m-2 col-lg-10" onSubmit={handleSubmit}>
             <Form.Control
               type="search"
               placeholder="Buscar..."
               aria-label="Buscar"
               className={styles.input}
+              onChange={handleChange}
             />
-            <Button variant="primary" type="submit">
-              Buscar
+            <Button variant="info" type="submit">
+              <Image alt="search" src="/search.svg" width={20} height={20} />
             </Button>
           </Form>
         </div>

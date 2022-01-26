@@ -3,9 +3,9 @@ import { Card, Button } from 'react-bootstrap';
 import Link from 'next/link';
 import styles from './index.module.css';
 
-const MangaCard = ({ id, title, cover, path }) => {
+const MangaCard = ({ title, cover, path }) => {
   return (
-    <Link href={`/${encodeURIComponent(path)}`}>
+    <Link href={`/manga/${path}`}>
       <a>
         <Card bg="light" className={styles.card__manga}>
           <Card.Img src={cover} height="auto" />
