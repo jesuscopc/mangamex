@@ -8,7 +8,7 @@ export default function Home({ allMangas }) {
       <Row>
         {allMangas.map(manga => (
           <Col key={manga.id} lg="2" sm="4" md="3" xs="6" className="p-2">
-            <MangaCard {...manga} />
+            <MangaCard title={manga.title} cover={manga.cover.url} path={manga.path} />
           </Col>
         ))}
       </Row>

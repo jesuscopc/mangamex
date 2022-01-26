@@ -8,7 +8,7 @@ const MangaCard = ({ id, title, cover, path }) => {
     <Link href={`/${encodeURIComponent(path)}`}>
       <a>
         <Card bg="light" className={styles.card__manga}>
-          <Card.Img src={cover.url} height="auto" />
+          <Card.Img src={cover} height="auto" />
           <Card.Body className="p-0">
             <Button variant="dark" className={`w-100 ${styles.button_manga_card}`}>
               {title}
