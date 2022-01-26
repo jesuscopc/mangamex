@@ -18,7 +18,6 @@ export default function Home({ allMangas = [] }) {
 }
 
 export async function getStaticProps(context) {
-  console.log(context.params);
   const allMangas = (await searchMangasByPattern(context.params.search, false)) || [];
   return {
     props: { allMangas }
