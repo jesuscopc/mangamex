@@ -54,30 +54,28 @@ const NumPage = () => {
       {loading && <Loader />}
       <Row className="mb-2">
         <Col lg={6} xs={6}>
-          <select
-            className="form-select"
-            aria-label="Default select example"
-            onChange={redireccionaChapter}
-          >
-            <option value="0" disabled>
-              Capítulos
-            </option>
-            {detailManga.chapters.map(chapter => (
-              <option key={chapter} value={chapter}>
-                {chapter}
-              </option>
-            ))}
-          </select>
+          <div className="form-floating">
+            <select className="form-select" id="floatingChapters" aria-label="select chapters">
+              {detailManga.chapters.map(chapter => (
+                <option key={chapter} value={chapter}>
+                  {chapter}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="floatingChapters">Capitulos</label>
+          </div>
         </Col>
         <Col lg={6} xs={6}>
-          <select className="form-select" aria-label="Default select example">
-            <option value="0">Páginas</option>
-            {Array.from(Array(detailManga.pages), (e, i) => (
-              <option key={i} value="0">
-                {i + 1}
-              </option>
-            ))}
-          </select>
+          <div className="form-floating">
+            <select className="form-select" id="FloatingPage" aria-label="select chapters">
+              {Array.from(Array(detailManga.pages), (e, i) => (
+                <option key={i} value="0">
+                  {i + 1}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="FloatingPage">Página</label>
+          </div>
         </Col>
       </Row>
       <Link passHref href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`}>
