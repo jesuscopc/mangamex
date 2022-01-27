@@ -2,10 +2,13 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Col, Container, Row, Button } from 'react-bootstrap';
+import Loader from '../../../core/components/loader';
 import styles from './index.module.css';
+import { useState } from 'react';
 
 const NumPage = () => {
   const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const redireccionaChapter = e => {
     const chapterSelected = e.target.value;
     router.push(`/${nameManga}/${chapterSelected}/1`);
@@ -48,6 +51,7 @@ const NumPage = () => {
 
   return (
     <Container className="p-3">
+      {loading && <Loader />}
       <Row className="mb-2">
         <Col lg={6} xs={6}>
           <select
@@ -82,10 +86,12 @@ const NumPage = () => {
           src={`https://mangamex.fra1.digitaloceanspaces.com/manga/${nameManga}/${numChapter}/${numPage}.jpg`}
           sizes="320 640 750"
           layout="responsive"
+          color
           width={300}
           height={500}
           placeholder="blur"
-          blurDataURL={`https://mangamex.fra1.digitaloceanspaces.com/manga/${nameManga}/${numChapter}/${numPage}.jpg`}
+          blurDataURL="/loader.gif"
+          onLoadingComplete={() => setLoading(false)}
           className={styles.imagePointer}
         />
       </Link>
