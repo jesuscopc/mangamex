@@ -5,32 +5,20 @@ import { Col, Container, Row, Button } from 'react-bootstrap';
 import Loader from '../../../core/components/loader';
 import styles from './index.module.css';
 import { useState } from 'react';
+import { getChaptersByPath } from '../../../../lib/api';
 
-const NumPage = () => {
+const NumPage = ({ detailManga }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const redireccionaChapter = e => {
-    const chapterSelected = e.target.value;
-    router.push(`/${nameManga}/${chapterSelected}/1`);
+
+  const handleRedirectChapter = e => {
+    router.push(`/manga/${nameManga}/${e.target.value}/1`);
+  };
+
+  const handleRedirectPage = e => {
+    router.push(`/manga/${nameManga}/${numChapter}/${e.target.value}`);
   };
   const { nameManga, numChapter, numPage } = useRouter().query;
-  const detailManga = {
-    title: 'Naruto',
-    chapters: [
-      '0001',
-      '0002',
-      '0003',
-      '0004',
-      '0005',
-      '0006',
-      '0007',
-      '0008',
-      '0009',
-      '0010',
-      '0011'
-    ],
-    pages: 54
-  };
 
   const nextPrevLinks = () => {
     return (
@@ -55,10 +43,15 @@ const NumPage = () => {
       <Row className="mb-2">
         <Col lg={6} xs={6}>
           <div className="form-floating">
-            <select className="form-select" id="floatingChapters" aria-label="select chapters">
-              {detailManga.chapters.map(chapter => (
-                <option key={chapter} value={chapter}>
-                  {chapter}
+            <select
+              className="form-select"
+              id="floatingChapters"
+              aria-label="select chapters"
+              onChange={handleRedirectChapter}
+            >
+              {detailManga.chapters.map(({ num, name }) => (
+                <option key={num} value={num} selected={num == numChapter}>
+                  {`${num} - ${name}`}
                 </option>
               ))}
             </select>
@@ -67,10 +60,15 @@ const NumPage = () => {
         </Col>
         <Col lg={6} xs={6}>
           <div className="form-floating">
-            <select className="form-select" id="FloatingPage" aria-label="select chapters">
-              {Array.from(Array(detailManga.pages), (e, i) => (
-                <option key={i} value="0">
-                  {i + 1}
+            <select
+              className="form-select"
+              id="FloatingPage"
+              aria-label="select chapters"
+              onChange={handleRedirectPage}
+            >
+              {Array.from(Array(detailManga.chapters[numChapter - 1].pages), (e, idPage) => (
+                <option key={idPage} value={idPage + 1}>
+                  {idPage + 1}
                 </option>
               ))}
             </select>
@@ -96,6 +94,20 @@ const NumPage = () => {
       {nextPrevLinks()}
     </Container>
   );
+};
+
+export async function getStaticProps(context) {
+  const detailManga = (await getChaptersByPath(context.params.nameManga)) || [];
+  return {
+    props: { detailManga }
+  };
+}
+
+export const getStaticPaths = async () => {
+  return {
+    paths: [],
+    fallback: 'blocking'
+  };
 };
 
 export default NumPage;
