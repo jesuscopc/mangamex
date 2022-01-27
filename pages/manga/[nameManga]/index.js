@@ -1,3 +1,4 @@
+/* eslint-disable react/display-name */
 import Link from 'next/link';
 import Image from 'next/image';
 import { Col, Container, Row, ListGroup } from 'react-bootstrap';
@@ -39,7 +40,7 @@ const Detail = ({ detailManga }) => {
           <ListGroup>
             {detailManga.chapters &&
               detailManga.chapters.reverse().map(({ num, name }) => (
-                <Link key={`chapter${num}`} href={`${detailManga.path}/000${num}/1`} passHref>
+                <Link key={`chapter${num}`} href={`${detailManga.path}/${num}/1`} passHref>
                   <ListGroup.Item
                     action
                     className={styles.chapter}

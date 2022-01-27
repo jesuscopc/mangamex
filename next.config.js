@@ -1,6 +1,6 @@
 module.exports = {
   reactStrictMode: true,
   images: {
-    domains: ['leomangas.net', 'www.leomangas.net', 'www.datocms-assets.com']
+    domains: ['www.datocms-assets.com', 'mangamex.fra1.digitaloceanspaces.com']
   }
 };

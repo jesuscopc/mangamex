@@ -1,5 +1,4 @@
 import { Container, Row, Col } from 'react-bootstrap';
-import { useRouter } from 'next/router';
 import { getAllMangasForHome } from '../lib/api';
 import MangaCard from './core/components/mangaCard';
 
