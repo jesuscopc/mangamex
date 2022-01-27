@@ -10,13 +10,13 @@ const Detail = ({ detailManga }) => {
     <Container>
       <Row>
         <Col lg={12} xs={12} className="p-2 d-flex justify-content-center">
-          {detailManga.title}
+          <h3>{detailManga.title}</h3>
         </Col>
         <Col lg={3} md={6} xs={12} className="d-flex justify-content-center">
           <Image alt="logo" src={detailManga.cover.url} width={250} height={350} />
         </Col>
         <Col lg={8} md={6}>
-          <ol>
+          <ol className="p-0 mt-1">
             <dl className="d-flex mb-0">
               <dt>Estado:</dt>
               <dd className="ms-3">
