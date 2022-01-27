@@ -40,7 +40,7 @@ const Detail = ({ detailManga }) => {
           <ListGroup>
             {detailManga.chapters &&
               detailManga.chapters.reverse().map(({ num, name }) => (
-                <Link key={`chapter${num}`} href={`${detailManga.path}/000${num}/1`} passHref>
+                <Link key={`chapter${num}`} href={`${detailManga.path}/${num}/1`} passHref>
                   <ListGroup.Item
                     action
                     className={styles.chapter}
