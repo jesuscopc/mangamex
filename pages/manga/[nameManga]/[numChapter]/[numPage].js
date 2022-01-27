@@ -29,23 +29,16 @@ const NumPage = () => {
     pages: 54
   };
 
-  const calculateNumPage = numPage => {
-    if (Number(numPage) >= 10) {
-      return `0${numPage}`;
-    }
-    return `00${numPage}`;
-  };
-
   const nextPrevLinks = () => {
     return (
       <Row className="d-flex justify-content-center text-center mt-3 mb-3">
         <Col xs lg={6}>
-          <Link href={`/${nameManga}/${numChapter}/${Number(numPage) - 1}`} passHref>
+          <Link href={`/manga/${nameManga}/${numChapter}/${Number(numPage) - 1}`} passHref>
             <Button className="w-100" variant="warning">{`<-- Anterior`}</Button>
           </Link>
         </Col>
         <Col xs lg={6}>
-          <Link href={`/${nameManga}/${numChapter}/${Number(numPage) + 1}`} passHref>
+          <Link href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`} passHref>
             <Button variant="success" className="w-100">{`Siguiente -->`}</Button>
           </Link>
         </Col>
@@ -86,17 +79,13 @@ const NumPage = () => {
       <Link passHref href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`}>
         <Image
           alt="reader"
-          src={`https://www.leomangas.net/uploads/manga/${nameManga}/chapters/${numChapter}/${calculateNumPage(
-            numPage
-          )}.jpg`}
+          src={`https://mangamex.fra1.digitaloceanspaces.com/manga/${nameManga}/${numChapter}/${numPage}.jpg`}
           sizes="320 640 750"
           layout="responsive"
           width={300}
           height={500}
           placeholder="blur"
-          blurDataURL={`https://www.leomangas.net/uploads/manga/${nameManga}/chapters/${numChapter}/${calculateNumPage(
-            numPage
-          )}.jpg`}
+          blurDataURL={`https://mangamex.fra1.digitaloceanspaces.com/manga/${nameManga}/${numChapter}/${numPage}.jpg`}
           className={styles.imagePointer}
         />
       </Link>
