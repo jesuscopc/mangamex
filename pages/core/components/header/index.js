@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { Button, Container, Form, Nav } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import Loader from '../loader';
 import * as styles from './index.module.css';
 
 const Header = () => {
@@ -29,8 +30,16 @@ const Header = () => {
                 </Nav.Link>
               </Link>
             </Nav.Item>
+            <Nav.Item className={styles.homeLink}>
+              <Link href={'/'} passHref>
+                <Button variant="light" className="d-flex">
+                  <Image alt="search" src="/home.svg" width={20} height={20} />
+                  <span className={styles.textIcon}>Inicio</span>
+                </Button>
+              </Link>
+            </Nav.Item>
           </Nav>
-          <Form className="d-flex m-2 col-lg-10" onSubmit={handleSubmit}>
+          <Form className="d-flex m-2 col-lg-8" onSubmit={handleSubmit}>
             <Form.Control
               type="search"
               placeholder="Buscar..."
