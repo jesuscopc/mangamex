@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Col, Container, Row, ListGroup } from 'react-bootstrap';
 import { getMangaByPath } from '../../../lib/api';
 import styles from './index.module.css';
+import Star from '../../core/components/star';
 
 const Detail = ({ detailManga }) => {
   return (
@@ -29,7 +30,11 @@ const Detail = ({ detailManga }) => {
             </dl>
             <dl className="d-flex mb-0">
               <dt>Rating:</dt>
-              <dd className="ms-3">{detailManga.rating} stars</dd>
+              <dd className="ms-3">
+                {Array.from(Array(detailManga.rating), () => (
+                  <Star />
+                ))}
+              </dd>
             </dl>
             <p className={`d-flex ${styles.text}`}>{detailManga.resume}</p>
           </ol>
