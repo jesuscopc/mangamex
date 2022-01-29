@@ -10,9 +10,10 @@ import { getChaptersByPath } from '../../../../lib/api';
 const NumPage = ({ detailManga }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
+  const { nameManga, numChapter, numPage } = useRouter().query;
 
   const handleRedirectChapter = e => {
-    router.push(`/manga/${nameManga}/${e.target.value}/1`);
+    router.push(`/manga/${nameManga}/${e.target.value}/0`);
   };
 
   const handleRedirectPage = e => {
@@ -25,12 +26,14 @@ const NumPage = ({ detailManga }) => {
 
   const chapterPage = currentPage => {
     let nextUrl = `/manga/${nameManga}/${numChapter}/${currentPage}`;
-    if (currentPage < 1 || currentPage > detailManga.chapters[numChapter - 1].pages) {
+    if (
+      currentPage < 1 ||
+      (currentPage >= detailManga.chapters && detailManga.chapters[numChapter - 1].pages.length)
+    ) {
       nextUrl = `/manga/${nameManga}`;
     }
     return nextUrl;
   };
-  const { nameManga, numChapter, numPage } = useRouter().query;
 
   const nextPrevLinks = () => {
     return (
@@ -61,11 +64,16 @@ const NumPage = ({ detailManga }) => {
               aria-label="select chapters"
               onChange={handleRedirectChapter}
             >
-              {detailManga.chapters.map(({ num, name }) => (
-                <option key={num} value={num} selected={num == numChapter}>
-                  {`${num} - ${name}`}
-                </option>
-              ))}
+              {detailManga.chapters &&
+                detailManga.chapters.map(chapter => (
+                  <option
+                    key={chapter.numChapter}
+                    value={chapter.numChapter}
+                    selected={chapter.numChapter == numChapter}
+                  >
+                    {`${chapter.numChapter} ${chapter.name}`}
+                  </option>
+                ))}
             </select>
             <label htmlFor="floatingChapters">Capitulos</label>
           </div>
@@ -78,38 +86,51 @@ const NumPage = ({ detailManga }) => {
               aria-label="select chapters"
               onChange={handleRedirectPage}
             >
-              {Array.from(Array(detailManga.chapters[numChapter - 1].pages), (e, idPage) => (
-                <option key={idPage} value={idPage + 1} selected={idPage + 1 == numPage}>
-                  {idPage + 1}
-                </option>
-              ))}
+              {detailManga.chapters &&
+                detailManga.chapters[numChapter - 1].pages.map(page => (
+                  <option
+                    key={page.numPage}
+                    value={page.numPage}
+                    selected={page.numPage == numPage}
+                  >
+                    {page.numPage}
+                  </option>
+                ))}
             </select>
             <label htmlFor="FloatingPage">Página</label>
           </div>
         </Col>
       </Row>
-      <Link passHref href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`}>
-        <Image
-          alt="reader"
-          src={`https://mangamex.fra1.digitaloceanspaces.com/manga/${nameManga}/${numChapter}/${numPage}.jpg`}
-          sizes="320 640 750"
-          layout="responsive"
-          color
-          width={300}
-          height={500}
-          placeholder="blur"
-          blurDataURL="/loader.gif"
-          onLoadingComplete={() => setLoading(false)}
-          className={styles.imagePointer}
-        />
-      </Link>
+      <Row>
+        <Col lg={{ offset: 1, span: 10 }}>
+          <Link passHref href={`/manga/${nameManga}/${numChapter}/${Number(numPage) + 1}`}>
+            <Image
+              alt="reader"
+              src={
+                detailManga.chapters
+                  ? detailManga.chapters[numChapter - 1].pages[numPage].src
+                  : 'https://pack-yak.intomanga.com/images/manga/One-Punch-Man/chapter/8/page/8/d7ac2c30-b86d-4de4-80a7-d94f2bf3ab63'
+              }
+              sizes="320 640 750"
+              layout="responsive"
+              color
+              width={300}
+              height={500}
+              placeholder="blur"
+              blurDataURL="/loader.gif"
+              onLoadingComplete={() => setLoading(false)}
+              className={styles.imagePointer}
+            />
+          </Link>
+        </Col>
+      </Row>
       {nextPrevLinks()}
     </Container>
   );
 };
 
 export async function getStaticProps(context) {
-  const detailManga = (await getChaptersByPath(context.params.nameManga)) || [];
+  const detailManga = (await getChaptersByPath(context.params.nameManga, context.preview)) || [];
   return {
     props: { detailManga }
   };
