@@ -44,12 +44,16 @@ const Detail = ({ detailManga }) => {
         <Col lg={12}>
           <ListGroup>
             {detailManga.chapters &&
-              detailManga.chapters.reverse().map(({ num, name }) => (
-                <Link key={`chapter${num}`} href={`${detailManga.path}/${num}/1`} passHref>
+              detailManga.chapters.reverse().map(({ numChapter, name }) => (
+                <Link
+                  key={`chapter${numChapter}`}
+                  href={`${detailManga.path}/${numChapter}/0`}
+                  passHref
+                >
                   <ListGroup.Item
                     action
                     className={styles.chapter}
-                  >{`Capitulo: ${num} ${name}`}</ListGroup.Item>
+                  >{`Capitulo: ${numChapter} ${name}`}</ListGroup.Item>
                 </Link>
               ))}
           </ListGroup>
