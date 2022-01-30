@@ -130,7 +130,12 @@ const NumPage = ({ detailManga }) => {
 };
 
 export async function getStaticProps(context) {
-  const detailManga = (await getChaptersByPath(context.params.nameManga, context.preview)) || [];
+  const detailManga =
+    (await getChaptersByPath(
+      context.params.nameManga,
+      context.params.numChapter,
+      context.preview
+    )) || [];
   return {
     props: { detailManga }
   };
