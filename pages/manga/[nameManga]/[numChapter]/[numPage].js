@@ -20,7 +20,7 @@ const NumPage = ({ detailManga }) => {
         setCurrentChapter(chapter);
       }
     });
-  }, []);
+  }, [numChapter]);
 
   const handleRedirectChapter = e => {
     router.push(`/manga/${nameManga}/${e.target.value}/0`);
