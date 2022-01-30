@@ -4,13 +4,23 @@ import Link from 'next/link';
 import { Col, Container, Row, Button } from 'react-bootstrap';
 import Loader from '../../../core/components/loader';
 import styles from './index.module.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getChaptersByPath } from '../../../../lib/api';
 
 const NumPage = ({ detailManga }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
+  const [currentChapter, setCurrentChapter] = useState({});
   const { nameManga, numChapter, numPage } = useRouter().query;
+  const getCurrentChapter = () => {};
+
+  useEffect(() => {
+    detailManga.chapters.map(chapter => {
+      if (chapter.numChapter === numChapter) {
+        setCurrentChapter(chapter);
+      }
+    });
+  }, []);
 
   const handleRedirectChapter = e => {
     router.push(`/manga/${nameManga}/${e.target.value}/0`);
@@ -86,16 +96,11 @@ const NumPage = ({ detailManga }) => {
               aria-label="select chapters"
               onChange={handleRedirectPage}
             >
-              {detailManga.chapters &&
-                detailManga.chapters[numChapter - 1].pages.map(page => (
-                  <option
-                    key={page.numPage}
-                    value={page.numPage}
-                    selected={page.numPage == numPage}
-                  >
-                    {page.numPage}
-                  </option>
-                ))}
+              {currentChapter?.pages?.map(page => (
+                <option key={page.numPage} value={page.numPage} selected={page.numPage == numPage}>
+                  {page.numPage}
+                </option>
+              ))}
             </select>
             <label htmlFor="FloatingPage">Página</label>
           </div>
@@ -107,8 +112,8 @@ const NumPage = ({ detailManga }) => {
             <Image
               alt="reader"
               src={
-                detailManga.chapters
-                  ? detailManga.chapters[numChapter - 1].pages[numPage].src
+                currentChapter.pages
+                  ? currentChapter.pages[numPage].src
                   : 'https://pack-yak.intomanga.com/images/manga/One-Punch-Man/chapter/8/page/8/d7ac2c30-b86d-4de4-80a7-d94f2bf3ab63'
               }
               sizes="320 640 750"
