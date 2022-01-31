@@ -12,7 +12,6 @@ const NumPage = ({ detailManga }) => {
   const [loading, setLoading] = useState(true);
   const [currentChapter, setCurrentChapter] = useState({});
   const { nameManga, numChapter, numPage } = useRouter().query;
-  const getCurrentChapter = () => {};
 
   useEffect(() => {
     detailManga.chapters.map(chapter => {
@@ -50,12 +49,20 @@ const NumPage = ({ detailManga }) => {
       <Row className="d-flex justify-content-center text-center mt-3 mb-3">
         <Col xs lg={6}>
           <Link href={chapterPage(Number(numPage) - 1)} passHref>
-            <Button className="w-100" variant="warning">{`<-- Anterior`}</Button>
+            <Button
+              className="w-100"
+              variant="warning"
+              onClick={() => setLoading(true)}
+            >{`<-- Anterior`}</Button>
           </Link>
         </Col>
         <Col xs lg={6}>
           <Link href={chapterPage(Number(numPage) + 1)} passHref>
-            <Button variant="success" className="w-100">{`Siguiente -->`}</Button>
+            <Button
+              variant="success"
+              className="w-100"
+              onClick={() => setLoading(true)}
+            >{`Siguiente -->`}</Button>
           </Link>
         </Col>
       </Row>
@@ -123,8 +130,9 @@ const NumPage = ({ detailManga }) => {
               height={500}
               placeholder="blur"
               blurDataURL="/loader.gif"
-              onLoadingComplete={() => setLoading(false)}
               className={styles.imagePointer}
+              onLoad={() => setLoading(false)}
+              onClick={() => setLoading(true)}
             />
           </Link>
         </Col>
