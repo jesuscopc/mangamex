@@ -1,17 +1,32 @@
-import { useState } from 'react';
-import { Button, Container, Form, Nav } from 'react-bootstrap';
+import { useEffect, useState } from 'react';
+import { Button, Container, Form, Nav, Input } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import Loader from '../loader';
 import * as styles from './index.module.css';
 
 const Header = () => {
   const router = useRouter();
   const [inputValue, setINputValue] = useState('');
+  const [switchChecked, setSwitchChecked] = useState(false);
+
+  useEffect(() => {
+    const darkMode = JSON.parse(window.localStorage.getItem('darkMode')) || false;
+    changeTheme(darkMode);
+  }, []);
 
   const handleChange = e => {
     setINputValue(e.target.value);
+  };
+
+  const changeTheme = mode => {
+    setSwitchChecked(mode);
+    window.localStorage.setItem('darkMode', mode);
+    if (mode) {
+      document.body.classList.add('darkMode');
+    } else {
+      document.body.classList.remove('darkMode');
+    }
   };
 
   const handleSubmit = e => {
@@ -20,7 +35,7 @@ const Header = () => {
   };
   return (
     <header className="bg-dark text-white">
-      <Container>
+      <Container fluid>
         <div className="d-flex flex-wrap align-items-center justify-content-center">
           <Nav>
             <Nav.Item>
@@ -38,6 +53,14 @@ const Header = () => {
                 </Button>
               </Link>
             </Nav.Item>
+            <Nav.Item className={styles.homeLink}>
+              <Link href={'/'} passHref>
+                <Button variant="light" className="d-flex">
+                  <Image alt="search" src="/home.svg" width={20} height={20} />
+                  <span className={styles.textIcon}>Biblioteca</span>
+                </Button>
+              </Link>
+            </Nav.Item>
           </Nav>
           <Form className="d-flex m-2 col-lg-8" onSubmit={handleSubmit}>
             <Form.Control
@@ -50,6 +73,13 @@ const Header = () => {
             <Button variant="info" type="submit">
               <Image alt="search" src="/search.svg" width={20} height={20} />
             </Button>
+          </Form>
+          <Form className="form-switch d-flex">
+            <Form.Check
+              className={styles.checkSize}
+              onChange={e => changeTheme(e.target.checked)}
+              checked={switchChecked}
+            />
           </Form>
         </div>
       </Container>

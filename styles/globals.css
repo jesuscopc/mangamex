@@ -2,8 +2,34 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell,
+    Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+:root {
+  --textDark: #dabdff;
+}
+
+.darkMode {
+  background-color: #212529;
+  color: white;
+}
+
+.darkMode .list-group-item {
+  background-color: black;
+  color: var(--textDark);
+}
+
+.darkMode .card {
+  background-color: transparent !important;
+}
+.darkMode .card .btn {
+  background-color: black;
+  color: var(--textDark);
+}
+.darkMode .form-select {
+  background-color: #212529;
+  color: var(--textDark);
 }
 
 a {

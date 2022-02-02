@@ -21,7 +21,9 @@ const Detail = ({ detailManga }) => {
             <dl className="d-flex mb-0">
               <dt>Estado:</dt>
               <dd className="ms-3">
-                <span className={`badge bg-${detailManga.state}`}>{detailManga.stateText}</span>
+                <span key="dd01" className={`badge bg-${detailManga.state}`}>
+                  {detailManga.stateText}
+                </span>
               </dd>
             </dl>
             <dl className="d-flex mb-0">
@@ -31,8 +33,8 @@ const Detail = ({ detailManga }) => {
             <dl className="d-flex mb-0">
               <dt>Rating:</dt>
               <dd className="ms-3">
-                {Array.from(Array(detailManga.rating), () => (
-                  <Star />
+                {Array.from(Array(detailManga.rating), e => (
+                  <Star key={e} />
                 ))}
               </dd>
             </dl>
@@ -44,7 +46,7 @@ const Detail = ({ detailManga }) => {
         <Col lg={12}>
           <ListGroup>
             {detailManga.chapters &&
-              detailManga.chapters.reverse().map(({ numChapter, name }) => (
+              detailManga.chapters.map(({ numChapter, name }) => (
                 <Link
                   key={`chapter${numChapter}`}
                   href={`${detailManga.path}/${numChapter}/0`}
@@ -52,7 +54,7 @@ const Detail = ({ detailManga }) => {
                 >
                   <ListGroup.Item
                     action
-                    className={styles.chapter}
+                    className={`${styles.chapter}`}
                   >{`Capitulo: ${numChapter} ${name}`}</ListGroup.Item>
                 </Link>
               ))}

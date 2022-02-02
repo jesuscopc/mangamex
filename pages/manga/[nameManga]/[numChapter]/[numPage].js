@@ -22,10 +22,12 @@ const NumPage = ({ detailManga }) => {
   }, [numChapter]);
 
   const handleRedirectChapter = e => {
+    setLoading(true);
     router.push(`/manga/${nameManga}/${e.target.value}/0`);
   };
 
   const handleRedirectPage = e => {
+    setLoading(true);
     let nextUrl = `/manga/${nameManga}/${numChapter}/${e.target.value}`;
     if (e.target.value < 1) {
       nextUrl = `/manga/${nameManga}`;

@@ -3,9 +3,16 @@
 }
 
 .homeLink {
-  margin-top: 19%;
+  margin-top: 2rem;
+  padding: 0.5em;
 }
 
 .textIcon {
   margin-left: 5px;
+}
+
+.checkSize > input {
+  width: 3.5rem !important;
+  height: 2rem !important;
+  cursor: pointer;
 }
