@@ -1,8 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { Container, Row, Col } from 'react-bootstrap';
-import { useRouter } from 'next/router';
-import { searchMangasByPattern } from '../../lib/api';
-import MangaCard from '../core/components/mangaCard';
+import { searchMangasByPattern } from 'lib/api';
+import MangaCard from 'core/components/mangaCard';
 
 export default function Home({ allMangas = [] }) {
   return (
