@@ -54,9 +54,9 @@ const Header = () => {
               </Link>
             </Nav.Item>
             <Nav.Item className={styles.homeLink}>
-              <Link href={'/'} passHref>
+              <Link href={'/library'} passHref>
                 <Button variant="light" className="d-flex">
-                  <Image alt="search" src="/home.svg" width={20} height={20} />
+                  <Image alt="library" src="/library.svg" width={20} height={20} />
                   <span className={styles.textIcon}>Biblioteca</span>
                 </Button>
               </Link>
