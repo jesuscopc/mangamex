@@ -2,10 +2,10 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Col, Container, Row, Button } from 'react-bootstrap';
-import Loader from '../../../core/components/loader';
+import Loader from 'core/components/loader';
 import styles from './index.module.css';
 import { useEffect, useState } from 'react';
-import { getChaptersByPath } from '../../../../lib/api';
+import { getChaptersByPath } from 'lib/api';
 
 const NumPage = ({ detailManga }) => {
   const router = useRouter();

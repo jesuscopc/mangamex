@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Col, Container, Row, ListGroup } from 'react-bootstrap';
-import { getMangaByPath } from '../../../lib/api';
+import { getMangaByPath } from 'lib/api';
 import styles from './index.module.css';
-import Star from '../../core/components/star';
+import Star from 'core/components/star';
 
 const Detail = ({ detailManga }) => {
   return (

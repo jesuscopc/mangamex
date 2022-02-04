@@ -1,6 +1,6 @@
 import { Container, Row, Col } from 'react-bootstrap';
-import { getAllMangasForHome } from '../lib/api';
-import MangaCard from './core/components/mangaCard';
+import { getAllMangasForHome } from 'lib/api';
+import MangaCard from 'core/components/mangaCard';
 
 export default function Home({ allMangas }) {
   return (

@@ -40,7 +40,7 @@ const Header = () => {
           <Nav>
             <Nav.Item>
               <Link href={'/'} passHref>
-                <Nav.Link>
+                <Nav.Link className={styles.navLink}>
                   <Image alt="logo" src="/mangamex-logos_white.png" width={100} height={100} />
                 </Nav.Link>
               </Link>
@@ -54,14 +54,21 @@ const Header = () => {
               </Link>
             </Nav.Item>
             <Nav.Item className={styles.homeLink}>
-              <Link href={'/'} passHref>
+              <Link href={'/library'} passHref>
                 <Button variant="light" className="d-flex">
-                  <Image alt="search" src="/home.svg" width={20} height={20} />
+                  <Image alt="library" src="/library.svg" width={20} height={20} />
                   <span className={styles.textIcon}>Biblioteca</span>
                 </Button>
               </Link>
             </Nav.Item>
           </Nav>
+          <Form className={`form-switch d-flex ${styles.switch}`}>
+            <Form.Check
+              className={styles.checkSize}
+              onChange={e => changeTheme(e.target.checked)}
+              checked={switchChecked}
+            />
+          </Form>
           <Form className="d-flex m-2 col-lg-8" onSubmit={handleSubmit}>
             <Form.Control
               type="search"
@@ -73,13 +80,6 @@ const Header = () => {
             <Button variant="info" type="submit">
               <Image alt="search" src="/search.svg" width={20} height={20} />
             </Button>
-          </Form>
-          <Form className="form-switch d-flex">
-            <Form.Check
-              className={styles.checkSize}
-              onChange={e => changeTheme(e.target.checked)}
-              checked={switchChecked}
-            />
           </Form>
         </div>
       </Container>
