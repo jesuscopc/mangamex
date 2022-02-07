@@ -7,3 +7,12 @@
   white-space: nowrap;
   border-radius: 0;
 }
+
+.card__manga img {
+  transition: transform 0.15s ease 0s;
+  transform: scale3d(1, 1, 1);
+}
+.card__manga img:hover {
+  transition: transform 0.15s ease 0s;
+  transform: scale3d(1.04, 1.04, 1.04);
+}
