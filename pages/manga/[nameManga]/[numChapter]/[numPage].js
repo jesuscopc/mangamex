@@ -133,6 +133,7 @@ const NumPage = ({ detailManga }) => {
               placeholder="blur"
               blurDataURL="/loader.gif"
               className={styles.imagePointer}
+              onError={() => setLoading(false)}
               onLoad={() => setLoading(false)}
               onClick={() => setLoading(true)}
             />
