@@ -4,6 +4,9 @@ import { getAllMangasForHome } from 'lib/api';
 import MangaCard from 'core/components/mangaCard';
 
 const Library = ({ allMangas }) => {
+  function generateAlphabet(capital = false) {
+    return [...Array(26)].map((_, i) => String.fromCharCode(i + (capital ? 65 : 97)).toUpperCase());
+  }
   return (
     <Container className="p-3">
       <Row>
@@ -18,22 +21,16 @@ const Library = ({ allMangas }) => {
         </Col>
         <Col lg={3} xs={12} className="order-1 order-sm-1 order-lg-last">
           <Card style={{ width: '18rem' }}>
-            <Card.Img variant="top" src="holder.js/100px180?text=Image cap" />
             <Card.Body>
-              <Card.Title>Card Title</Card.Title>
-              <Card.Text>
-                Some quick example text to build on the card title and make up the bulk of the cards
-                content.
-              </Card.Text>
-            </Card.Body>
-            <ListGroup className="list-group-flush">
-              <ListGroupItem>Cras justo odio</ListGroupItem>
-              <ListGroupItem>Dapibus ac facilisis in</ListGroupItem>
-              <ListGroupItem>Vestibulum at eros</ListGroupItem>
-            </ListGroup>
-            <Card.Body>
-              <Card.Link href="#">Card Link</Card.Link>
-              <Card.Link href="#">Another Link</Card.Link>
+              <Card.Title>Buscar por letra</Card.Title>
+              <Card.Link key="#" href="#">
+                #
+              </Card.Link>
+              {generateAlphabet().map(letter => (
+                <Card.Link key={letter} href="#">
+                  {letter}
+                </Card.Link>
+              ))}
             </Card.Body>
           </Card>
         </Col>
